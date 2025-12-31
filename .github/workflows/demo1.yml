@@ -3,7 +3,19 @@ on:
   pull_request:
     types:
       - opened
+    branches:
+      - main
+      - 'dev-*'   # dev-new, dev-this-is-new, etc
+      - 'feat/**' # feat/new feat/new/button, etc
   workflow_dispatch:
+  push:
+    branches:
+      - main
+      - 'dev-*'   # dev-new, dev-this-is-new, etc
+      - 'feat/**' # feat/new feat/new/button, etc
+      # developer-1 branch changes will not trigger Workflow as its not mentioned above
+    paths-ignore:
+      - '.github/Workflows/*'
 jobs:
   deploy:
     runs-on: ubuntu-latest
